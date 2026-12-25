@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+// @ts-ignore CSS side-effect imports are handled by the bundler.
 import "./App.css";
 
 import ClipboardBody from "./components/ClipboardBody";
@@ -25,14 +26,13 @@ function App() {
     <div className={`font-sans
         flex flex-col h-screen overflow-hidden
         ${settings.rounded_window_corners && !isMaximized? "rounded-xl" : ""}
-        border-1 border-gray-400 dark:border-primary-dark
+        border border-gray-400 dark:border-primary-dark
       `}
     >
 
       <WindowControls roundedWindow={settings.rounded_window_corners && !isMaximized}  setIsMaximized={setIsMaximized}/>
 
       <ClipboardBody />
-
     </div>
 
   );

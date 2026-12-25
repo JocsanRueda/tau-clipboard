@@ -27,7 +27,6 @@ export const Item = ({ index,value,onClick,selectedValue }: { index: number, val
 
 export function SearchInput({ options, onSelect, selectedValue, isOpen, onToggle, dropUp }: DropdownProps) {
 
-  console.log("SearchInput rendered with selectedValue:", selectedValue);
   const { t } = useTranslation();
   const [filter, setFilter] = useState("");
 
@@ -61,7 +60,7 @@ export function SearchInput({ options, onSelect, selectedValue, isOpen, onToggle
         >
           <div className="p-2">
             <div className="relative">
-              <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+              <div className="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
                 <FaMagnifyingGlass className="w-4 h-4 text-gray-500 dark:text-gray-400" />
               </div>
               <input

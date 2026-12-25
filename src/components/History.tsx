@@ -212,7 +212,7 @@ export const History = () => {
 
   }, [settings.item_order, finalData.length]);
 
-  console.log("render history",{finalData});
+
 
   const handleMenuClick = (id: string) => () => handleToggleMenu(id);
   const handleDeleteClick = (index: number) => () => handleDelete(index);
@@ -222,19 +222,22 @@ export const History = () => {
 
   const handleCopyClick = (id: string, index: number) => async () => {
 
-    if (currentId === id) return;
-
-    setCurrentId(id);
-
     const item = dataList[index];
+
+    if (!item) return;
+
+
     const {type,value,path} = item;
 
-    const key = `${type}-${value}`;
+   
     const now = Date.now();
-    const lastCopyTime = copyCoolDownRef.current[key] || 0;
+    const lastCopyTime = copyCoolDownRef.current[id] || 0;
     if (now - lastCopyTime <  COPY_COLDOWN_TIME) return;
 
-    copyCoolDownRef.current[key] = now;
+
+    if (lastCopyTime !== undefined ) return;
+
+    copyCoolDownRef.current[id] = now;
 
     try{
 
@@ -251,13 +254,15 @@ export const History = () => {
 
       // eslint-disable-next-line no-undef
       setTimeout(()=>{
-        delete copyCoolDownRef.current[key];
+        if (copyCoolDownRef.current[id] === now) {
+          delete copyCoolDownRef.current[id];
+        }
       },COPY_COLDOWN_TIME);
     }
 
   };
 
-  console.log("menu state",menuState);
+
 
   return (
 

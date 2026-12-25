@@ -79,17 +79,6 @@ export const getSystemFont = async (): Promise<string[]> => {
   }
 };
 
-// list fonts
-export const listFont = async () => {
-  try {
-    const fonts: string[] = await invoke("list_font");
-    console.log("Fonts:", fonts);
-  } catch (err) {
-    console.error("Error listing fonts:", err);
-    return [];
-  }
-};
-
 // get system font size
 
 export const getSystemFontSize= async (): Promise<string | number> => {
