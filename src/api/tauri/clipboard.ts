@@ -40,12 +40,7 @@ export const fixedClipboardItem = async (index: number, state: boolean) => {
 
 // write image
 export const writeClipboardImage = async (fileName: string) => {
-
-  try {
-    await invoke("write_image_command", { fileName: fileName });
-  } catch (err) {
-    console.error("Error writing image:", err);
-  }
+  await invoke("write_image_command", { fileName: fileName });
 };
 
 // turn on shortcuts

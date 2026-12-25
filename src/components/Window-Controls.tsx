@@ -2,7 +2,7 @@
 import { ICON_WINDOW_CONTROL_SIZE } from "@/constants/constant";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { IoCloseSharp } from "react-icons/io5";
-import { VscChromeMaximize, VscChromeMinimize } from "react-icons/vsc";
+import { VscChromeMaximize } from "react-icons/vsc";
 
 type WindowControlsProps= {
   roundedWindow: boolean;
@@ -14,10 +14,6 @@ export default function WindowControls({roundedWindow,setIsMaximized}: WindowCon
 
   const handleClose = async () => {
     await window.close();
-  };
-
-  const handleMinimize = async () => {
-    await window.minimize();
   };
 
   const handleMaximize = async () => {
@@ -40,12 +36,6 @@ export default function WindowControls({roundedWindow,setIsMaximized}: WindowCon
       data-tauri-drag-region
       className={`w-full flex justify-end items-center bg-gray-300 dark:bg-secondary gap-1.5 z-100  px-2  py-1.5  overflow-hidden ${roundedWindow?" rounded-t-xl ":""}`}
     >
-
-      <button
-        onClick={handleMinimize}
-      >
-        <VscChromeMinimize size={ICON_WINDOW_CONTROL_SIZE} className="font-bold  mr-0.5 transition-colors duration-100 text-gray-900 dark:text-quaternary hover:text-gray-500 hover:dark:text-quaternary-dark" style={{strokeWidth:0.4}}/>
-      </button>
 
       <button
         onClick={handleMaximize}
