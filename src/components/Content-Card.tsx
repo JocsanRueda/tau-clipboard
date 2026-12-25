@@ -31,7 +31,7 @@ function ContentCard({  text, fixed,type, url, handleMenu , handleDelete ,handle
     }
   };
   // Handle copy action
-  const handleCopyInternal = () => {
+  const handleCopyInternal = async () => {
 
     if (activeEdit) return;
 
@@ -40,9 +40,9 @@ function ContentCard({  text, fixed,type, url, handleMenu , handleDelete ,handle
       setNewText(text);
     }
 
-    handleCopy();
-
-    setShowToast(true);
+    if (await handleCopy()) {
+      setShowToast(true);
+    }
   };
 
   // Sync newText with text prop when edit mode changes

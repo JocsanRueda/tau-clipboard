@@ -22,15 +22,13 @@ export const History = () => {
 
   const {dataList,setDataList} = useClipboardContext();
 
-  const [currentId, setCurrentId] = useState<string | null>(null);
-
   const {settings} = useSystemSettingsContext();
 
   const [filter, setFilter] = useState<string>("");
 
   const [fixedCounter, setFixedCounter] = useState<number>(0);
 
-  const copyCoolDownRef=useRef<Record<string,number>>({});
+  const copyCoolDownRef=useRef<Record<string,{startedAt: number}>>({});
 
   const { t } = useTranslation();
 
@@ -143,10 +141,6 @@ export const History = () => {
     // Remove the item from the store
     await removeClipboardItem(index);
 
-    if (dataList[index]?.id === currentId) {
-      setCurrentId(null);
-    }
-
     return newDataList;
 
   };
@@ -212,7 +206,7 @@ export const History = () => {
 
   }, [settings.item_order, finalData.length]);
 
-
+  console.log("render history",{finalData});
 
   const handleMenuClick = (id: string) => () => handleToggleMenu(id);
   const handleDeleteClick = (index: number) => () => handleDelete(index);
@@ -220,41 +214,36 @@ export const History = () => {
   const handleSaveClick = (index: number) => (newText: string) => handleSave(index, newText);
   const handleFixedClick = (index: number) => () => handleFixed(index);
 
-  const handleCopyClick = (id: string, index: number) => async () => {
+  const handleCopyClick = (item: ItemClipboard) => async () => {
 
-    const item = dataList[index];
-
-    if (!item) return;
-
-
-    const {type,value,path} = item;
-
-   
+    const {id, type, value, path} = item;
     const now = Date.now();
-    const lastCopyTime = copyCoolDownRef.current[id] || 0;
-    if (now - lastCopyTime <  COPY_COLDOWN_TIME) return;
+    const lastCopy = copyCoolDownRef.current[id];
+    if (lastCopy && now - lastCopy.startedAt < COPY_COLDOWN_TIME) return false;
 
-
-    if (lastCopyTime !== undefined ) return;
-
-    copyCoolDownRef.current[id] = now;
+    const copy = {startedAt: now};
+    copyCoolDownRef.current[id] = copy;
 
     try{
-
       if(type==="text"){
-
         await writeText(value);
-
       }else{
+        if (!path) throw new Error("Cannot copy an image without a path");
         await clear();
-        await writeClipboardImage(path??"");
-
+        await writeClipboardImage(path);
       }
-    }finally{
 
+      return true;
+    }catch(error){
+      console.error("Error copying clipboard item:", error);
+      if (copyCoolDownRef.current[id] === copy) {
+        delete copyCoolDownRef.current[id];
+      }
+      return false;
+    }finally{
       // eslint-disable-next-line no-undef
       setTimeout(()=>{
-        if (copyCoolDownRef.current[id] === now) {
+        if (copyCoolDownRef.current[id] === copy) {
           delete copyCoolDownRef.current[id];
         }
       },COPY_COLDOWN_TIME);
@@ -262,7 +251,7 @@ export const History = () => {
 
   };
 
-
+  console.log("menu state",menuState);
 
   return (
 
@@ -293,7 +282,7 @@ export const History = () => {
                   handleEdit={handleEditClick(item.id)}
                   handleSave={handleSaveClick(newIndex)}
                   handleFixed={handleFixedClick(newIndex)}
-                  handleCopy={handleCopyClick(item.id, newIndex)}
+                  handleCopy={handleCopyClick(item)}
                   showMenu={menuState.menuId===item.id}
                   activeEdit={menuState.editId===item.id}
                 />
