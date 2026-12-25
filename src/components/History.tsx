@@ -235,7 +235,7 @@ export const History = () => {
     if (now - lastCopyTime <  COPY_COLDOWN_TIME) return;
 
 
-    if (lastCopyTime !== undefined && now -lastCopyTime < COPY_COLDOWN_TIME ) return;
+    if (lastCopyTime !== undefined ) return;
 
     copyCoolDownRef.current[id] = now;
 
