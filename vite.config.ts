@@ -18,6 +18,10 @@ export default defineConfig(async () => ({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  esbuild: {
+    // Preserve Vite's previous Safari 14 destructuring behavior with esbuild 0.28.
+    supported: { destructuring: true },
+  },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
