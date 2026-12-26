@@ -15,7 +15,6 @@ import TopBar from "./TopBar";
 
 import { COPY_COLDOWN_TIME } from "@/constants/constant";
 import { MenuState } from "@/types/item-action-menu.type";
-import { normalizeString } from "@/utils/string";
 import { NoResult } from "./Not-Result";
 
 export const History = () => {
@@ -75,22 +74,20 @@ export const History = () => {
   //save new text after edit
   const handleSave = async (index: number, newText: string) => {
 
-    const newTextNormalized= normalizeString(newText);
-
     const length = dataList.length-1;
 
-    if (newTextNormalized !== finalData[index].value) {;
+    if (newText !== dataList[index].value) {
 
-      const newDataList = updateDataList(index, { value: newTextNormalized });
+      const newDataList = updateDataList(index, { value: newText });
 
-      await updateClipboardItem(index, newTextNormalized);
+      await updateClipboardItem(index, newText);
 
       if (index === length) {
       // write the new text to the clipboard
-        await writeText(newTextNormalized);
+        await writeText(newText);
       }
 
-      const indexValue= getOtherIndexEqual(newDataList,newTextNormalized,index);
+      const indexValue= getOtherIndexEqual(newDataList,newText,index);
 
       if(indexValue!==-1 ){
 

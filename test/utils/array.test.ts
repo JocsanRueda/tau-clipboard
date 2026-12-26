@@ -94,6 +94,13 @@ describe("array utils", () => {
 
 
   describe("add", () => {
+    it("preserves clipboard text exactly when adding an event", () => {
+      const text = "  contraseña ñ e\u0301\n";
+      const result = add([], { id: "1", value: text, type: "text", path: "" });
+
+      expect(result[0].value).toBe(text);
+    });
+
     it("should add a new item to the array", () => {
       const array = [
         { id: "1", value: "Hello World", type: "text", path: "", fixed: false }
@@ -109,6 +116,17 @@ describe("array utils", () => {
       expect(add(array,newItem).length).toBe(2);
 
     });
+  });
+
+  it("only treats exact text matches as duplicates", () => {
+    const text = "  contraseña ñ e\u0301\n";
+    const array = [{ id: "1", value: text, type: "text", path: "", fixed: false }];
+
+    expect(alreadyExists(array, text)).toBe(true);
+    expect(alreadyExists(array, text.trim())).toBe(false);
+    expect(getIndexByValue(array, text)).toBe(0);
+    expect(getOtherIndexEqual(array, text.trim(), -1)).toBe(-1);
+    expect(addUnique(array, text.trim())[1].value).toBe(text.trim());
   });
 
 });

@@ -36,7 +36,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v3
         with:
-          version: 9 # O la versión que uses
+          version: 9.15.9
           run_install: false
 
       - name: Setup Node.js
@@ -47,7 +47,7 @@ jobs:
 
       # 4. Instalar dependencias del proyecto
       - name: Install frontend dependencies
-        run: pnpm install --force
+        run: pnpm install --frozen-lockfile
 
       # 5. Build y Release Automático con Tauri Action
       # Esta acción compila el frontend, el backend (Rust), crea el .deb/.AppImage
