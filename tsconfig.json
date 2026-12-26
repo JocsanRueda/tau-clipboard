@@ -24,8 +24,11 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": [
-    "src"
-, "test/utils/localStorage.test.ts"  ],
+    "src",
+    "test/utils/localStorage.test.ts",
+    "test/components/Action-Menu.test.tsx",
+    "jest.setup.ts"
+  ],
   "references": [
     {
       "path": "./tsconfig.node.json"
