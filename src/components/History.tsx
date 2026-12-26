@@ -203,8 +203,6 @@ export const History = () => {
 
   }, [settings.item_order, finalData.length]);
 
-  console.log("render history",{finalData});
-
   const handleMenuClick = (id: string) => () => handleToggleMenu(id);
   const handleDeleteClick = (index: number) => () => handleDelete(index);
   const handleEditClick = (id: string) => () => handleEdit(id);
@@ -247,8 +245,6 @@ export const History = () => {
     }
 
   };
-
-  console.log("menu state",menuState);
 
   return (
 

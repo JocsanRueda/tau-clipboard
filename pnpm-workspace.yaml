@@ -1,6 +1,6 @@
 allowBuilds:
-  esbuild: set this to true or false
-  unrs-resolver: set this to true or false
+  esbuild: false
+  unrs-resolver: false
 minimumReleaseAgeExclude:
   - electron-to-chromium@1.5.515
   - node-releases@2.0.71
