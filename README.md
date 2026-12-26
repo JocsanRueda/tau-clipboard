@@ -66,7 +66,7 @@
 ## 🚀 Features
 
 ### 📋 Clipboard History
-- **Text Support**: Automatically captures plain text. Includes a built-in editor to modify content before pasting.
+- **Text Support**: Automatically captures plain text exactly, including accents and surrounding whitespace. Includes a built-in editor to modify content before pasting.
 - **Screenshot Support**: Captures copied images, displays thumbnails in the history, and allows copying them back to the clipboard.
 - **Search**: Instantly find items in your history with a real-time search bar.
 - **Pinning**: Pin important snippets to prevent them from being auto-deleted.

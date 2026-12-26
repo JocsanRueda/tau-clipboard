@@ -1,21 +1,17 @@
 import { ItemClipboard } from "@/types/item-clipboard.type";
 import { newItemPayload } from "@/types/new-item-payload";
-import { normalizeString } from "./string";
 
 export function alreadyExists(array: ItemClipboard[], text: string): boolean {
-  const normalizedText = normalizeString(text);
-  return array.some(item => item.value === normalizedText && item.type === "text");
+  return array.some(item => item.value === text && item.type === "text");
 }
 
 export function getIndexByValue(array: ItemClipboard[], text: string): number {
-  const normalizedText = normalizeString(text);
-  return array.findIndex(item => item.value === normalizedText && item.type === "text");
+  return array.findIndex(item => item.value === text && item.type === "text");
 }
 
 export function getOtherIndexEqual(array: ItemClipboard[],text:string, index: number): number {
 
-  const normalizedText = normalizeString(text);
-  return array.findIndex((item, idx)=> item.value === normalizedText &&  idx !== index) ;
+  return array.findIndex((item, idx)=> item.value === text && item.type === "text" && idx !== index) ;
 
 }
 
@@ -23,7 +19,7 @@ export function addUnique(array: ItemClipboard[], text: string): ItemClipboard[]
 
   const newItem: ItemClipboard = {
     id: window.crypto.randomUUID(),
-    value: normalizeString(text),
+    value: text,
     type: "text",
     path: "",
     fixed: false,
@@ -40,7 +36,7 @@ export function add(array: ItemClipboard[], item: newItemPayload): ItemClipboard
 
   const newItemClipboard: ItemClipboard = {
     id:  item.id,
-    value: normalizeString(item.value),
+    value: item.value,
     type: item.type,
     path: item.path,
     fixed: false,

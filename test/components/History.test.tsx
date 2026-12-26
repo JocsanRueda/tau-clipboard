@@ -1,7 +1,7 @@
 import React, { act } from "react";
 import { createRoot, Root } from "react-dom/client";
 import { writeText, clear } from "@tauri-apps/plugin-clipboard-manager";
-import { writeClipboardImage } from "@/api/tauri/clipboard";
+import { updateClipboardItem, writeClipboardImage } from "@/api/tauri/clipboard";
 import { useClipboardContext } from "@/context/Clipboard-Contex";
 import { useSystemSettingsContext } from "@/context/System-Settings-Context";
 import { History } from "@/components/History";
@@ -30,9 +30,14 @@ jest.mock("@/components/TopBar", () => ({
 }));
 jest.mock("@/components/Content-Renderer", () => ({
   __esModule: true,
-  default: ({ text }: { text: string }) => <span>{text}</span>,
+  default: ({ text, editText, setNewText }: { text: string; editText: boolean; setNewText: (value: string) => void }) =>
+    editText ? <button onClick={() => setNewText("  contraseña ñ e\u0301\n")}>Change text</button> : <span>{text}</span>,
 }));
-jest.mock("@/components/Action-Menu", () => ({ __esModule: true, default: () => null }));
+jest.mock("@/components/Action-Menu", () => ({
+  __esModule: true,
+  default: ({ handleEdit, handleSave }: { handleEdit: () => void; handleSave: () => void }) =>
+    <><button onClick={handleEdit}>Edit</button><button onClick={handleSave}>Save</button></>,
+}));
 jest.mock("@/components/UI-Components/CopyToast", () => ({
   __esModule: true,
   default: () => <span>copied</span>,
@@ -42,6 +47,7 @@ const items: ItemClipboard[] = [
   { id: "1", type: "text", value: "Alpha", fixed: false },
   { id: "2", type: "text", value: "Beta", fixed: false },
   { id: "3", type: "image", value: "Image", path: "image.png", fixed: false },
+  { id: "4", type: "text", value: "  contraseña ñ e\u0301\n", fixed: false },
 ];
 
 describe("History copy", () => {
@@ -99,6 +105,19 @@ describe("History copy", () => {
     await click("Filter");
     await click("Beta");
     expect(writeText).toHaveBeenCalledWith("Beta");
+  });
+
+  it("copies stored text without changing accents or whitespace", async () => {
+    const text = "  contraseña ñ e\u0301\n";
+    await click(text);
+    expect(writeText).toHaveBeenCalledWith(text);
+  });
+
+  it("saves edited text without changing accents or whitespace", async () => {
+    await click("Edit");
+    await click("Change text");
+    await click("Save");
+    expect(updateClipboardItem).toHaveBeenCalledWith(0, "  contraseña ñ e\u0301\n");
   });
 
   it("does not let an older copy clear a newer cooldown", async () => {
